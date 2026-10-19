@@ -1,0 +1,172 @@
+# ===========================================
+# Terraform
+# ===========================================
+
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files (contain sensitive infrastructure state)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files (contain sensitive data)
+*.tfvars
+*.tfvars.json
+
+# But include example tfvars for reference
+!*.tfvars.example
+!terraform/env/*.tfvars
+
+# Ignore override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform plan files
+*tfplan*
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
+
+# ===========================================
+# Sensitive Files
+# ===========================================
+
+# Credentials and secrets
+CREDENTIALS.md
+**/credentials.json
+**/*.secret
+**/*.key
+
+# Obsidian sync - exclude credentials and sensitive docs
+obsidian-homelab/*Credentials*
+obsidian-homelab/*Technical Manual*
+obsidian-homelab/tmpclaude-*
+obsidian-homelab/TODO - *.md
+obsidian-homelab/Book - *.md
+obsidian-homelab/CONTEXT - *.md
+
+# Sensitive network configuration
+docs/legacy/2026-Omada-Network-Configuration.md
+
+# ===========================================
+# Development Artifacts
+# ===========================================
+
+# Temp files (development artifacts)
+temp-*.py
+temp-*.json
+temp-*.yml
+temp-*.yaml
+
+# Test files that may contain credentials
+test_*.py
+configure_*.py
+
+# Backup directories
+glance-backup/
+*-backup/
+
+# ===========================================
+# Nested Git Repositories
+# ===========================================
+
+# These are managed separately
+gitlab-repo/
+homelab-services/
+Proxmox-TerraformDeployments.wiki/
+
+# Claude temp files
+tmpclaude-*
+
+# ===========================================
+# IDE and OS
+# ===========================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains
+.idea/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===========================================
+# Python
+# ===========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.env
+.venv
+venv/
+ENV/
+
+# ===========================================
+# Logs
+# ===========================================
+
+*.log
+logs/
+
+# ===========================================
+# Sensitive Terraform/Automation Files
+# ===========================================
+
+# Azure Terraform scripts with credentials
+terraform/azure/sentinel/*.ps1
+terraform/azure/deploy-vm/*.ps1
+Azure-Hybrid-Lab/terraform/proxmox/terraform.tfvars
+
+# Ansible files with credentials
+ansible/playbooks/azure-ad/inventory.yml
+ansible/playbooks/azure-ad/deploy-active-directory.yml
+
+# Packer files with credentials (all directories)
+**/packer/**/autounattend*.xml
+**/packer/**/sysprep-unattend.xml
+**/packer/**/*.pkrvars.hcl
+!**/packer/**/*.pkrvars.hcl.example
+
+# Azure Hybrid Lab sensitive files
+Azure-Hybrid-Lab/ansible/group_vars/all.yml
+Azure-Hybrid-Lab/ansible/inventory/proxmox-hosts.yml
+Azure-Hybrid-Lab/terraform/proxmox/terraform.tfvars
+Azure-Hybrid-Lab/terraform/proxmox/terraform.tfstate*
+Azure-Hybrid-Lab/terraform/proxmox/.terraform/
+
+# Azure Hybrid Lab resume doc (contains passwords)
+Azure-Hybrid-Lab/RESUME_DEPLOYMENT.md
+
+# Claude context files with credentials
+.claude/active-tasks.md
+
+# ===========================================
+# Temporary files
+# ===========================================
+_ul*
+nul
+apps/
+gitops-repos/
+**/group_vars/all.yml
+**/vault.yml
+**/*vault*.yml
